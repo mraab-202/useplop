@@ -891,3 +891,61 @@ section { scroll-margin-top: 70px; }
 .hero-alt { font-size: 14px; font-weight: 600; color: var(--ink-soft); text-decoration: none; }
 .hero-alt:hover { color: var(--ink); }
 @media (max-width: 600px) { .finder-claim .grid { grid-template-columns: 1fr; } .finder-row { flex-wrap: wrap; } .finder-actions { margin-left: 0; width: 100%; justify-content: flex-start; } }
+
+/* ---------- Terms and privacy pages ----------
+   These rules were dropped in the Quiet Chrome redesign, which left both
+   pages as unstyled text from edge to edge. Restored on the current tokens. */
+.legal-page {
+  padding: 120px 24px 80px;
+  min-height: 100vh;
+  background: var(--paper);
+}
+.legal-container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 48px 40px;
+}
+.legal-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.legal-back:hover { color: var(--ink); text-decoration: underline; }
+.legal-container h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+.legal-updated {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 32px;
+}
+.legal-container h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 32px 0 8px;
+}
+.legal-container p,
+.legal-container li {
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.legal-container p { margin: 0 0 16px; }
+.legal-container ul { margin: 0 0 16px; padding-left: 22px; }
+.legal-container li { margin: 0 0 8px; }
+.legal-container strong { color: var(--ink); }
+/* Ink with an underline: the accent orange is below 4.5:1 as link text. */
+.legal-container a:not(.legal-back) { color: var(--ink); text-decoration: underline; }
+@media (max-width: 600px) {
+  .legal-page { padding: 96px 12px 48px; }
+  .legal-container { padding: 28px 20px; }
+}
