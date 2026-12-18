@@ -167,6 +167,15 @@ dl.defs dd { color: var(--soft); max-width: 62ch; }
 .who.cols ul { columns: 3; column-gap: 40px; max-width: 720px; }
 @media (max-width: 800px) { .who.cols { padding: 24px var(--gutter); } .who.cols ul { columns: 2; } }
 
+/* ── About page ─────────────────────────────── */
+.portrait { margin-top: 8px; }
+.portrait img { display: block; width: 100%; height: auto; }
+.portrait figcaption { font-size: 13px; color: var(--faint); margin-top: 8px; }
+.story { padding: 44px var(--gutter) 40px; }
+.story p { font-size: 19px; line-height: 1.55; max-width: 34em; margin-bottom: 18px; }
+.story p:last-child { margin-bottom: 0; font-size: 16px; color: var(--soft); }
+@media (max-width: 800px) { .story { padding: 28px var(--gutter); } .story p { font-size: 17px; } .portrait { max-width: 360px; } }
+
 /* ── Legal pages (terms, privacy) ───────────── */
 .legal-page { border-bottom: 1px solid var(--ink); }
 .legal-container { max-width: 760px; padding: 40px var(--gutter) 56px; }
