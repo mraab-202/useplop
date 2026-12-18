@@ -196,6 +196,8 @@ dl.defs dd { color: var(--soft); max-width: 62ch; }
 /* ── Narrow screens ─────────────────────────── */
 @media (max-width: 1080px) { :root { --side: 320px; --gutter: 28px; } dl.defs > div { grid-template-columns: 1fr; gap: 3px; } .feed td.kind { width: 150px; } }
 
+@media (max-width: 900px) { .top nav a:not(.keep) { display: none; } }
+
 @media (max-width: 800px) {
   :root { --gutter: 16px; }
   .top { padding: 16px var(--gutter); }
