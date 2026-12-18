@@ -2,36 +2,6 @@
 // PLOP — Landing Page
 // =============================================
 
-// Mobile nav toggle
-(function () {
-  const nav = document.querySelector('.nav');
-  const btn = document.querySelector('.nav-menu-btn');
-  if (!nav || !btn) return;
-
-  function setOpen(open) {
-    nav.classList.toggle('menu-open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-
-  btn.addEventListener('click', function () {
-    setOpen(!nav.classList.contains('menu-open'));
-  });
-
-  // Close after choosing a destination
-  document.querySelectorAll('.nav-mobile-link').forEach(function (link) {
-    link.addEventListener('click', function () { setOpen(false); });
-  });
-
-  // Close on Escape or when tapping outside the header
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setOpen(false);
-  });
-  document.addEventListener('click', function (e) {
-    if (nav.classList.contains('menu-open') && !nav.contains(e.target)) setOpen(false);
-  });
-})();
-
 // ── Board finder (hero): find / claim your center's board ──────────────────
 (function () {
   var q = document.getElementById('finder-q'), box = document.getElementById('finder-results');
@@ -98,4 +68,53 @@
       }).catch(function () { render([], term); });
     }, 180);
   });
+})();
+
+// ── Live network table (hero) ───────────────────────────────────────────────
+// The rows in index.html are a snapshot. This replaces them with the next
+// opportunities to close from the public network feed, and updates the counts.
+(function () {
+  var tbody = document.getElementById('feed-rows'), tally = document.getElementById('feed-tally'), note = document.getElementById('feed-note');
+  if (!tbody || !tally) return;
+  var FEED = 'https://board.useplop.com/api/public/broadcasts', SHOW = 9;
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var KINDS = [['competition', 'Competition', 'competitions'], ['grant', 'Grant', 'grants'], ['accelerator', 'Accelerator', 'accelerators'],
+    ['job', 'Job', 'jobs'], ['internship', 'Internship', 'internships'], ['credits', 'Credits & perks', 'credits & perks']];
+  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function short(iso) { var p = iso.split('-'); return p[2] + ' ' + MONTHS[+p[1] - 1]; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function kind(type) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i][0] === type) return KINDS[i]; return [type, type, type]; }
+  var today = todayISO();
+
+  // Until the feed answers (or if it never does), don't show snapshot rows whose deadline has passed.
+  Array.prototype.forEach.call(tbody.querySelectorAll('tr[data-d]'), function (tr) { if (tr.getAttribute('data-d') < today) tr.remove(); });
+
+  fetch(FEED).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var all = d && d.broadcasts; if (!all || !all.length) return;
+    var counts = {}; all.forEach(function (b) { counts[b.type] = (counts[b.type] || 0) + 1; });
+    var next = all.filter(function (b) { return b.application_deadline && b.application_deadline >= today; })
+      .sort(function (a, b) { return a.application_deadline < b.application_deadline ? -1 : a.application_deadline > b.application_deadline ? 1 : a.title < b.title ? -1 : 1; })
+      .slice(0, SHOW);
+    if (!next.length) return;
+
+    tbody.textContent = '';
+    next.forEach(function (b) {
+      var k = kind(b.type), tr = el('tr');
+      tr.appendChild(el('td', 'date mono', short(b.application_deadline)));
+      var kd = el('td', 'kind'); kd.appendChild(el('span', 'dot ' + k[0])); kd.appendChild(document.createTextNode(k[1])); tr.appendChild(kd);
+      var td = el('td', null, (b.title || '').trim()); if (b.company && b.company.trim()) td.appendChild(el('span', 'host', b.company.trim())); tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+
+    tally.textContent = '';
+    var total = el('span'); total.appendChild(el('b', 'mono', String(all.length))); total.appendChild(document.createTextNode(' open on the network')); tally.appendChild(total);
+    KINDS.forEach(function (k) {
+      if (!counts[k[0]]) return;
+      var s = el('span'); s.appendChild(el('span', 'dot ' + k[0])); s.appendChild(el('b', 'mono', String(counts[k[0]]))); s.appendChild(document.createTextNode(' ' + k[2])); tally.appendChild(s);
+    });
+    var p = today.split('-'); tally.appendChild(el('span', 'asof mono', 'as of ' + (+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0]));
+    if (note) note.textContent = 'The next ' + (WORDS[next.length] || next.length) + ' to close, of ' + all.length + ' open.';
+  }).catch(function () {});
 })();

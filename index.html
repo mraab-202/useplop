@@ -13,14 +13,14 @@
   <meta property="og:url" content="https://useplop.com/">
   <meta property="og:title" content="Plop — Opportunities Board for University Entrepreneurship Centers">
   <meta property="og:description" content="Every funding opportunity for student founders in one place, automatically. Competitions, grants, accelerators, and startup perks on a custom-branded board for your entrepreneurship center — live in minutes, starting full, not empty.">
-  <meta property="og:image" content="https://useplop.com/images/og-image-v2.png">
+  <meta property="og:image" content="https://useplop.com/images/og-image-v3.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Plop — Opportunities Board for University Entrepreneurship Centers">
   <meta name="twitter:description" content="Every funding opportunity for student founders in one place, automatically. Competitions, grants, accelerators, and startup perks on a custom-branded board for your entrepreneurship center.">
-  <meta name="twitter:image" content="https://useplop.com/images/og-image-v2.png">
+  <meta name="twitter:image" content="https://useplop.com/images/og-image-v3.png">
   <!-- Structured Data -->
   <script type="application/ld+json">
   {
@@ -141,399 +141,195 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Nav -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="#" class="logo">plop<span class="logo-dot">.</span></a>
-      <div class="nav-links">
-        <a href="#network" class="nav-link">The Network</a>
-        <a href="#features" class="nav-link">Features</a>
-        <a href="#pricing" class="nav-link">Pricing</a>
-        <a href="#faq" class="nav-link">FAQ</a>
-        <a href="https://board.useplop.com" class="nav-link">Live Example</a>
-        <a href="https://app.useplop.com/submit" class="nav-link">Post an Opportunity</a>
-      </div>
-      <div class="nav-actions">
-        <a href="https://app.useplop.com/login" class="nav-login">Log In</a>
-        <a href="https://app.useplop.com" class="nav-cta">Get Started</a>
-        <button class="nav-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line class="menu-line-1" x1="4" y1="7" x2="20" y2="7"/>
-            <line class="menu-line-2" x1="4" y1="12" x2="20" y2="12"/>
-            <line class="menu-line-3" x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div class="nav-mobile" id="mobile-menu">
-      <a href="#network" class="nav-mobile-link">The Network</a>
-      <a href="#features" class="nav-mobile-link">Features</a>
-      <a href="#pricing" class="nav-mobile-link">Pricing</a>
-      <a href="#faq" class="nav-mobile-link">FAQ</a>
-      <a href="https://board.useplop.com" class="nav-mobile-link">Live Example</a>
-      <a href="https://app.useplop.com/submit" class="nav-mobile-link">Post an Opportunity</a>
-      <a href="https://app.useplop.com/login" class="nav-mobile-link nav-mobile-login">Log In</a>
-    </div>
-  </nav>
+  <header class="top">
+    <a class="wordmark" href="/" aria-label="Plop home">plop<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#network">The network</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://board.useplop.com">Live example</a>
+      <a href="https://app.useplop.com/submit">Post an opportunity</a>
+      <a class="keep" href="https://app.useplop.com/login">Log in</a>
+      <a class="cta keep" href="https://app.useplop.com">Create a board</a>
+    </nav>
+  </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge">For University Entrepreneurship Centers</div>
-      <h1>Every funding opportunity in one place.<br><span class="hero-highlight">Automatically.</span></h1>
-      <p class="hero-subtitle">Plop finds every competition, grant, accelerator, and perk open to your student founders and posts it to your custom-branded board. Students subscribe to what they care about and hear the moment something new opens.</p>
-      <div class="finder" id="finder">
-        <label for="finder-q" class="finder-label">Your center's board is probably already live &mdash; find it</label>
-        <div class="finder-input">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-          <input id="finder-q" type="search" placeholder="Type your university or center name&hellip;" autocomplete="off" aria-label="Find your center's board">
-        </div>
-        <div class="finder-results" id="finder-results" hidden></div>
-      </div>
-      <div class="hero-actions">
-        <a href="https://board.useplop.com" class="btn-ghost">See a Live Board</a>
-        <a href="https://app.useplop.com" class="hero-alt">Don&rsquo;t see your center? Create your board &rarr;</a>
-      </div>
-      <p class="hero-note">$50/month, billed annually. 90-day money-back guarantee.</p>
-    </div>
-    <div class="hero-visual">
-      <div class="board-mock" aria-hidden="true">
-        <div class="mock-browser-bar">
-          <div class="mock-dots"><span></span><span></span><span></span></div>
-          <div class="mock-url">youruniversity.useplop.com</div>
-        </div>
-        <div class="mock-header">
-          <div class="mock-org">
-            <div class="mock-org-chip">Y</div>
-            <div>
-              <div class="mock-org-name">Your Center</div>
-              <div class="mock-org-sub">Opportunities for your community</div>
-            </div>
+  <main id="main">
+
+    <!-- Hero: pitch + live network table -->
+    <section class="row hero">
+      <div class="side pitch">
+        <h1>Funding your student founders can apply for, already on your board.</h1>
+        <p>Plop finds the competitions, grants, accelerators and perks open to student founders and puts them in your approval queue. You choose what goes on your board. Students subscribe and hear when something opens.</p>
+        <div class="finder" id="finder">
+          <label for="finder-q" class="finder-label">Your center&rsquo;s board is probably already live. Find it:</label>
+          <div class="finder-input">
+            <input id="finder-q" type="search" placeholder="University or center name" autocomplete="off">
           </div>
-          <div class="mock-header-actions">
-            <span class="mock-btn">Submit opportunity</span>
-            <span class="mock-btn mock-btn-filled">Subscribe</span>
-          </div>
+          <div class="finder-results" id="finder-results" hidden></div>
         </div>
-        <div class="mock-tabs">
-          <span class="mock-tab active">All<span class="n">167</span></span>
-          <span class="mock-tab">Competitions<span class="n">43</span></span>
-          <span class="mock-tab">Grants<span class="n">22</span></span>
-          <span class="mock-tab">Accelerators<span class="n">69</span></span>
-          <span class="mock-tab mock-perks-pill"><span class="mock-perks-dot"></span>Credits &amp; perks<span class="n">33</span></span>
+        <div class="links">
+          <a href="https://board.useplop.com">See a live board</a>
+          <a href="https://app.useplop.com">Don&rsquo;t see your center? Create your board</a>
         </div>
-        <div class="mock-cards">
-          <div class="mock-card">
-            <span class="mock-chip chip-competition">Startup Competition</span>
-            <div class="mock-card-title">Hult Prize 2027 &mdash; Campus Round</div>
-            <div class="mock-card-meta">Global &middot; Open to all students</div>
-            <div class="mock-card-foot">
-              <span class="mock-deadline warn">Deadline Nov 14</span>
-              <span class="mock-links"><span class="details">Details</span><span class="apply">Apply &#8599;</span></span>
-            </div>
-          </div>
-          <div class="mock-card">
-            <span class="mock-chip chip-accelerator">Accelerator</span>
-            <div class="mock-card-title">Techstars 2027 Accelerators</div>
-            <div class="mock-card-meta">12 cities &middot; Pre-seed &middot; $220K investment</div>
-            <div class="mock-card-foot">
-              <span class="mock-deadline">Rolling admissions</span>
-              <span class="mock-links"><span class="details">Details</span><span class="apply">Apply &#8599;</span></span>
-            </div>
-          </div>
-          <div class="mock-card">
-            <span class="mock-chip chip-grant">Grant</span>
-            <div class="mock-card-title">VentureWell E-Team Grant &mdash; $25K</div>
-            <div class="mock-card-meta">National &middot; Student-led ventures</div>
-            <div class="mock-card-foot">
-              <span class="mock-deadline">Deadline Dec 3</span>
-              <span class="mock-links"><span class="details">Details</span><span class="apply">Apply &#8599;</span></span>
-            </div>
-          </div>
-        </div>
+        <p class="price"><strong>$50 a month</strong>, billed annually. One plan. Full refund within 90 days. Invoice or PO welcome.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- Used By -->
-  <section class="used-by">
-    <p class="used-by-text">Trusted by centers at</p>
-    <div class="used-by-logos">
-      <a href="https://city.yale.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-yale.svg" alt="Yale University" class="used-by-logo"></a>
-      <a href="https://www.thegarage.northwestern.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-northwestern.svg" alt="Northwestern University" class="used-by-logo"></a>
-      <a href="https://eent.engineering.upenn.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-penn.svg" alt="University of Pennsylvania" class="used-by-logo"></a>
-      <a href="https://pavacenter.jhu.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-jhu.svg" alt="Johns Hopkins University" class="used-by-logo"></a>
-      <a href="https://entrepreneurship.msu.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-michigan-state.svg" alt="Michigan State University" class="used-by-logo"></a>
-      <a href="https://cel.ucf.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-ucf.svg" alt="University of Central Florida" class="used-by-logo"></a>
-      <a href="https://www.usm.edu/business/hatchery/index.php" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-southern-miss.svg" alt="The University of Southern Mississippi" class="used-by-logo"></a>
-      <a href="https://davincicenter.vcu.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-vcu.svg" alt="Virginia Commonwealth University" class="used-by-logo"></a>
-      <a href="https://entrepreneurship.wisc.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-wisconsin.svg" alt="University of Wisconsin–Madison" class="used-by-logo"></a>
-      <a href="https://entrepreneurship.illinois.edu/" target="_blank" rel="noopener noreferrer" class="used-by-link"><img src="images/logo-illinois-wordmark.png" alt="University of Illinois Urbana-Champaign" class="used-by-logo"></a>
-    </div>
-  </section>
+      <div class="main" id="feed" aria-labelledby="feed-title">
+        <h2 class="vh" id="feed-title">Open on the Plop network</h2>
+        <div class="tally" id="feed-tally">
+          <span><b class="mono">185</b> open on the network</span>
+          <span><span class="dot competition"></span><b class="mono">38</b> competitions</span>
+          <span><span class="dot grant"></span><b class="mono">40</b> grants</span>
+          <span><span class="dot accelerator"></span><b class="mono">51</b> accelerators</span>
+          <span><span class="dot credits"></span><b class="mono">56</b> credits &amp; perks</span>
+          <span class="asof mono">as of 17 Dec 2026</span>
+        </div>
+        <table class="feed">
+          <caption>Opportunities on the Plop network that close next</caption>
+          <thead><tr><th scope="col">Closes</th><th scope="col" class="kind">Type</th><th scope="col">Opportunity</th></tr></thead>
+          <tbody id="feed-rows">
+            <tr data-d="2026-12-18"><td class="date mono">18 Dec</td><td class="kind"><span class="dot competition"></span>Competition</td><td>Allianz MoveNow Social Innovation Challenge<span class="host">Social Shifters with Allianz</span></td></tr>
+            <tr data-d="2026-12-18"><td class="date mono">18 Dec</td><td class="kind"><span class="dot competition"></span>Competition</td><td>NIH INCLUDE Voices: Research in Action Challenge<span class="host">National Institutes of Health (INCLUDE Project)</span></td></tr>
+            <tr data-d="2026-12-19"><td class="date mono">19 Dec</td><td class="kind"><span class="dot competition"></span>Competition</td><td>Horizons Challenge (NASA Focus Areas)</td></tr>
+            <tr data-d="2026-12-29"><td class="date mono">29 Dec</td><td class="kind"><span class="dot competition"></span>Competition</td><td>The Great Medtech Pitch Competition 2027<span class="host">University of Minnesota Design of Medical Devices (DMD) Conference</span></td></tr>
+            <tr data-d="2027-01-03"><td class="date mono">03 Jan</td><td class="kind"><span class="dot competition"></span>Competition</td><td>2027 Draper Data Science Business Plan Competition<span class="host">UTSA School of Data Science / CAICC</span></td></tr>
+            <tr data-d="2027-01-03"><td class="date mono">03 Jan</td><td class="kind"><span class="dot grant"></span>Grant</td><td>Indie Science grants</td></tr>
+            <tr data-d="2027-01-04"><td class="date mono">04 Jan</td><td class="kind"><span class="dot accelerator"></span>Accelerator</td><td>Pear Prime 2027<span class="host">Pear VC</span></td></tr>
+            <tr data-d="2027-01-05"><td class="date mono">05 Jan</td><td class="kind"><span class="dot grant"></span>Grant</td><td>NIH/CDC/FDA Parent SBIR &amp; STTR (PA-27-100 / PA-27-102) — Next Due Jan 5, 2027<span class="host">National Institutes of Health (NIH, CDC, FDA)</span></td></tr>
+            <tr data-d="2027-01-06"><td class="date mono">06 Jan</td><td class="kind"><span class="dot grant"></span>Grant</td><td>DoW SBIR/STTR FY27 Release 2 (DARPA, Army, Navy, Air Force, MDA, DTRA topics)<span class="host">U.S. Department of War (DoD) SBIR/STTR Program</span></td></tr>
+          </tbody>
+        </table>
+        <p class="more"><span id="feed-note">The next nine to close, of 185 open.</span> This is the live network feed; your board shows the ones you approve. <a href="https://board.useplop.com">See them all on the network board</a></p>
+      </div>
+    </section>
 
-  <!-- Testimonial -->
-  <section class="testimonial" aria-label="What centers say">
-    <figure class="testimonial-card">
-      <blockquote>
-        <p>&ldquo;I love Plop! It has really improved the part of my day when I try to search for opportunities for my students. Accepting the ecosystem&rsquo;s recommended opportunities is such an easy process.&rdquo;</p>
-      </blockquote>
-      <figcaption>
-        <img src="images/logo-jhu.svg" alt="" class="testimonial-logo">
-        <div>
-          <strong>Deja Robinson</strong>
-          <span>Student Program Administrator, Johns Hopkins University</span>
-        </div>
-      </figcaption>
-    </figure>
-  </section>
+    <!-- Proof -->
+    <section class="row" aria-label="Centers using Plop">
+      <div class="side who">
+        <h2 class="label">Centers using Plop</h2>
+        <ul>
+          <li><a href="https://city.yale.edu/" target="_blank" rel="noopener noreferrer">Yale</a></li>
+          <li><a href="https://www.thegarage.northwestern.edu/" target="_blank" rel="noopener noreferrer">Northwestern</a></li>
+          <li><a href="https://eent.engineering.upenn.edu/" target="_blank" rel="noopener noreferrer">Penn</a></li>
+          <li><a href="https://pavacenter.jhu.edu/" target="_blank" rel="noopener noreferrer">Johns Hopkins</a></li>
+          <li><a href="https://entrepreneurship.msu.edu/" target="_blank" rel="noopener noreferrer">Michigan State</a></li>
+          <li><a href="https://cel.ucf.edu/" target="_blank" rel="noopener noreferrer">Central Florida</a></li>
+          <li><a href="https://www.usm.edu/business/hatchery/index.php" target="_blank" rel="noopener noreferrer">Southern Mississippi</a></li>
+          <li><a href="https://davincicenter.vcu.edu/" target="_blank" rel="noopener noreferrer">VCU</a></li>
+          <li><a href="https://entrepreneurship.wisc.edu/" target="_blank" rel="noopener noreferrer">Wisconsin</a></li>
+          <li><a href="https://entrepreneurship.illinois.edu/" target="_blank" rel="noopener noreferrer">Illinois</a></li>
+        </ul>
+      </div>
+      <figure class="main quote">
+        <blockquote>&ldquo;I love Plop! It has really improved the part of my day when I try to search for opportunities for my students. Accepting the ecosystem&rsquo;s recommended opportunities is such an easy process.&rdquo;</blockquote>
+        <figcaption>Deja Robinson, Student Program Administrator, Johns Hopkins University</figcaption>
+      </figure>
+    </section>
 
-  <!-- Network -->
-  <section class="network" id="network">
-    <div class="network-inner">
-      <div class="network-copy">
-        <div class="section-badge">The Plop Network</div>
-        <h2>Your board starts full, not empty.</h2>
-        <p>The hardest part of running an opportunities board is filling it. Plop does that for you: we curate national startup competitions, accelerators, grants, startup credits, and student-relevant roles, and deliver them straight to your approval queue.</p>
-        <p><strong>You stay the editor.</strong> Nothing goes live on your board until you approve it &mdash; one click to accept what fits your community, one click to pass.</p>
+    <!-- Network -->
+    <section class="row" id="network">
+      <div class="side">
+        <p class="label">The network</p>
+        <h2 class="big">Your board starts full, not empty.</h2>
+        <p>The hardest part of running an opportunities board is filling it. Plop does that for you: we curate national startup competitions, accelerators, grants, startup credits, and student-relevant roles, and deliver them to your approval queue.</p>
+        <p>You stay the editor. Nothing goes live on your board until you approve it.</p>
       </div>
-      <div class="network-flow">
-        <div class="flow-item">
-          <div class="flow-num">1</div>
-          <div>
-            <h3>Companies &amp; programs post once</h3>
-            <p>Competitions, accelerators, and employers submit to the Plop network.</p>
-          </div>
-        </div>
-        <div class="flow-item">
-          <div class="flow-num">2</div>
-          <div>
-            <h3>We review and distribute</h3>
-            <p>Every opportunity is screened, then lands in your approval queue.</p>
-          </div>
-        </div>
-        <div class="flow-item">
-          <div class="flow-num">3</div>
-          <div>
-            <h3>You approve, students apply</h3>
-            <p>Approved posts go live on your branded board and out to subscribers.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <ol class="main lines">
+        <li><span class="n mono">01</span><div><h3>Companies and programs post once</h3><p>Competitions, accelerators, and employers submit to the Plop network.</p></div></li>
+        <li><span class="n mono">02</span><div><h3>We review and distribute</h3><p>Every opportunity is screened, then lands in your approval queue.</p></div></li>
+        <li><span class="n mono">03</span><div><h3>You approve, students apply</h3><p>Approved posts go live on your branded board and out to subscribers.</p></div></li>
+      </ol>
+    </section>
 
-  <!-- Features -->
-  <section class="features" id="features">
-    <div class="section-header">
-      <div class="section-badge">Features</div>
-      <h2>Everything your center needs.</h2>
-      <p>One board. Zero friction. All the opportunities your students care about.</p>
-    </div>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-        </div>
-        <h3>Your Brand, Front and Center</h3>
-        <p>Your logo, your colors, your subdomain. Plop disappears &mdash; students just see your center&rsquo;s board.</p>
+    <!-- Features -->
+    <section class="row" id="features">
+      <div class="side">
+        <p class="label">Features</p>
+        <h2 class="big">What your center gets</h2>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </div>
-        <h3>Digests Students Choose</h3>
-        <p>Subscribers pick their categories and cadence &mdash; instant, daily, or weekly emails. No more missed deadlines.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <h3>One-Click Approvals</h3>
-        <p>Anyone can submit an opportunity to your board. You approve or pass with a single click &mdash; spam protection included.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        </div>
-        <h3>A Perks Page, Built In</h3>
-        <p>Deadline-driven feed for jobs, internships, competitions, grants, and accelerators &mdash; plus a dedicated credits &amp; perks page with cloud credits and free tools founders can claim any day.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <h3>Deadlines That Behave</h3>
-        <p>Posts expire automatically when deadlines pass, and rolling opportunities stay open &mdash; the board never goes stale.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-        </div>
-        <h3>A Dashboard That Stays Out of the Way</h3>
-        <p>Posts, subscribers, branding, and billing in one simple admin panel. Bulk-add your mailing list in one paste.</p>
-      </div>
-    </div>
-  </section>
+      <dl class="main defs">
+        <div><dt>Your brand</dt><dd>Your logo, your colors, your subdomain. Students just see your center&rsquo;s board.</dd></div>
+        <div><dt>Digests students choose</dt><dd>Subscribers pick their categories and cadence: instant, daily, or weekly emails.</dd></div>
+        <div><dt>One-click approvals</dt><dd>Anyone can submit an opportunity to your board. You approve or pass with a single click, with spam protection included.</dd></div>
+        <div><dt>A perks page, built in</dt><dd>A deadline-driven feed for jobs, internships, competitions, grants, and accelerators, plus a dedicated credits &amp; perks page with cloud credits and free tools founders can claim any day.</dd></div>
+        <div><dt>Deadlines that behave</dt><dd>Posts expire automatically when deadlines pass, and rolling opportunities stay open.</dd></div>
+        <div><dt>One admin panel</dt><dd>Posts, subscribers, branding, and billing in one place. Bulk-add your mailing list in one paste.</dd></div>
+      </dl>
+    </section>
 
-  <!-- How It Works -->
-  <section class="how-it-works" id="how-it-works">
-    <div class="section-header">
-      <div class="section-badge">How It Works</div>
-      <h2>Live in under 2 minutes. Seriously.</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">1</div>
-        <h3>Sign Up</h3>
-        <p>Tell us about your center and claim your subdomain.</p>
+    <!-- How it works -->
+    <section class="row" id="how-it-works">
+      <div class="side">
+        <p class="label">Setup</p>
+        <h2 class="big">Live in under two minutes</h2>
       </div>
-      <div class="step-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <h3>Customize</h3>
-        <p>Add your logo and colors. Approve the opportunities waiting in your queue.</p>
-      </div>
-      <div class="step-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <h3>Launch</h3>
-        <p>Share the link with your community and let subscriptions do the rest.</p>
-      </div>
-    </div>
-  </section>
+      <ol class="main lines">
+        <li><span class="n mono">01</span><div><h3>Sign up</h3><p>Tell us about your center and claim your subdomain.</p></div></li>
+        <li><span class="n mono">02</span><div><h3>Customize</h3><p>Add your logo and colors. Approve the opportunities waiting in your queue.</p></div></li>
+        <li><span class="n mono">03</span><div><h3>Launch</h3><p>Share the link with your community and let subscriptions do the rest.</p></div></li>
+      </ol>
+    </section>
 
-  <!-- Pricing -->
-  <section class="pricing" id="pricing">
-    <div class="section-header">
-      <div class="section-badge">Pricing</div>
-      <h2>Simple, transparent pricing.</h2>
-      <p>One plan. Everything included. No surprises.</p>
-    </div>
-    <div class="pricing-card">
-      <div class="pricing-free-trial">90-day money-back guarantee</div>
-      <div class="pricing-amount">
-        <span class="pricing-dollar">$</span>50<span class="pricing-period">/month</span>
+    <!-- Pricing -->
+    <section class="row" id="pricing">
+      <div class="side">
+        <p class="label">Pricing</p>
+        <h2 class="big">One plan</h2>
       </div>
-      <div class="pricing-yearly-option">(billed annually)</div>
-      <ul class="pricing-features">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Custom-branded board on your subdomain
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Curated national opportunity feed
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Email subscriptions &amp; digests
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Admin dashboard &amp; approvals
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Credits &amp; perks page included
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Unlimited posts &amp; subscribers
-        </li>
-      </ul>
-      <a href="https://app.useplop.com" class="btn-primary pricing-cta">Get Started</a>
-      <p class="pricing-trial-note">Not the right fit? Full refund within 90 days, no questions asked. Invoice or PO welcome.</p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq" id="faq">
-    <div class="section-header">
-      <div class="section-badge">FAQ</div>
-      <h2>Frequently asked questions.</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary class="faq-question">What is Plop?</summary>
-        <div class="faq-answer">
-          <p>Plop is a custom-branded opportunities board built for university entrepreneurship centers. It gives students one place to find jobs, internships, startup competitions, grants, accelerators, and startup credits. Each center gets its own branded subdomain (e.g., youruniversity.useplop.com) with their logo and colors.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-question">Who is Plop for?</summary>
-        <div class="faq-answer">
-          <p>Plop is designed for university entrepreneurship centers, innovation hubs, incubators, and accelerators that want a single place to share opportunities with their students &mdash; instead of letting them disappear into Slack channels and newsletters.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-question">Does my board start empty?</summary>
-        <div class="faq-answer">
-          <p>No. Plop curates national opportunities &mdash; startup competitions, accelerators, grants, and student-relevant jobs &mdash; and delivers them to every board&rsquo;s approval queue, plus a ready-made credits &amp; perks page with offers like GitHub, AWS, and Google Cloud credits. You approve what fits your community, so your board is useful from day one.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-question">How much does Plop cost?</summary>
-        <div class="faq-answer">
-          <p>Plop is $50 per month, billed annually ($600 per year), backed by a 90-day money-back guarantee &mdash; if it isn&rsquo;t working for your center, you get a full refund. This includes everything: custom branding, the curated opportunity feed, email subscriptions, admin dashboard, and unlimited posts. No hidden fees or tiered plans, and invoices or purchase orders are welcome.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-question">How long does it take to set up?</summary>
-        <div class="faq-answer">
-          <p>Less than 2 minutes. Sign up, add your logo and colors, and share your custom URL with your community. Your board arrives with current national opportunities already waiting in your approval queue.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-question">What types of opportunities can be posted?</summary>
-        <div class="faq-answer">
-          <p>Jobs, internships, startup competitions, grants, accelerators, and startup credits. Anyone can submit an opportunity through your board, and admins approve submissions with one click before they go live. Rolling deadlines are supported for always-open opportunities.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-question">Can students get notified about new opportunities?</summary>
-        <div class="faq-answer">
-          <p>Yes. Students subscribe to the categories they care about and choose instant, daily, or weekly email digests &mdash; so they never miss a deadline.</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta" id="subscribe">
-    <div class="cta-content">
-      <h2>Ready to drop opportunities<br>where students can find them?</h2>
-      <p>Set up your center&rsquo;s board in minutes &mdash; custom branding, a curated opportunity feed, and email digests, all included. Backed by a 90-day money-back guarantee.</p>
-      <div class="cta-actions">
-        <a href="https://app.useplop.com" class="btn-cta">Get Started</a>
+      <div class="main pricing">
+        <p class="amount">$50 a month <small>billed annually ($600 a year)</small></p>
+        <ul>
+          <li>Custom-branded board on your subdomain</li>
+          <li>Curated national opportunity feed</li>
+          <li>Email subscriptions and digests</li>
+          <li>Admin dashboard and approvals</li>
+          <li>Credits &amp; perks page included</li>
+          <li>Unlimited posts and subscribers</li>
+        </ul>
+        <a class="btn" href="https://app.useplop.com">Create a board</a>
+        <p class="note">90-day money-back guarantee: not the right fit? Full refund within 90 days, no questions asked. Invoice or PO welcome.</p>
       </div>
-      <p class="cta-note">Questions? Email us at <a href="mailto:mike@useplop.com">mike@useplop.com</a></p>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <a href="#" class="logo">plop<span class="logo-dot">.</span></a>
-      <p class="footer-text">Where opportunities land. The opportunities board for university entrepreneurship centers.</p>
-      <div class="footer-links">
-        <a href="https://app.useplop.com/submit">Post an opportunity</a>
-        <a href="/employers.html">For employers</a>
-        <a href="mailto:mike@useplop.com">mike@useplop.com</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
+    <!-- FAQ -->
+    <section class="row" id="faq">
+      <div class="side">
+        <p class="label">FAQ</p>
+        <h2 class="big">Questions</h2>
+        <p>Something else? Email <a href="mailto:mike@useplop.com">mike@useplop.com</a></p>
       </div>
-      <p class="footer-copy">&copy; 2026 Plop. All rights reserved.</p>
-    </div>
+      <div class="main faq">
+        <details><summary>What is Plop?</summary><div class="a"><p>Plop is a custom-branded opportunities board built for university entrepreneurship centers. It gives students one place to find jobs, internships, startup competitions, grants, accelerators, and startup credits. Each center gets its own branded subdomain (e.g., youruniversity.useplop.com) with their logo and colors.</p></div></details>
+        <details><summary>Who is Plop for?</summary><div class="a"><p>Plop is designed for university entrepreneurship centers, innovation hubs, incubators, and accelerators that want a single place to share opportunities with their students &mdash; instead of letting them disappear into Slack channels and newsletters.</p></div></details>
+        <details><summary>Does my board start empty?</summary><div class="a"><p>No. Plop curates national opportunities &mdash; startup competitions, accelerators, grants, and student-relevant jobs &mdash; and delivers them to every board&rsquo;s approval queue, plus a ready-made credits &amp; perks page with offers like GitHub, AWS, and Google Cloud credits. You approve what fits your community, so your board is useful from day one.</p></div></details>
+        <details><summary>How much does Plop cost?</summary><div class="a"><p>Plop is $50 per month, billed annually ($600 per year), backed by a 90-day money-back guarantee &mdash; if it isn&rsquo;t working for your center, you get a full refund. This includes everything: custom branding, the curated opportunity feed, email subscriptions, admin dashboard, and unlimited posts. No hidden fees or tiered plans, and invoices or purchase orders are welcome.</p></div></details>
+        <details><summary>How long does it take to set up?</summary><div class="a"><p>Less than 2 minutes. Sign up, add your logo and colors, and share your custom URL with your community. Your board arrives with current national opportunities already waiting in your approval queue.</p></div></details>
+        <details><summary>What types of opportunities can be posted?</summary><div class="a"><p>Jobs, internships, startup competitions, grants, accelerators, and startup credits. Anyone can submit an opportunity through your board, and admins approve submissions with one click before they go live. Rolling deadlines are supported for always-open opportunities.</p></div></details>
+        <details><summary>Can students get notified about new opportunities?</summary><div class="a"><p>Yes. Students subscribe to the categories they care about and choose instant, daily, or weekly email digests &mdash; so they never miss a deadline.</p></div></details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <a class="wordmark" href="/" aria-label="Plop home">plop<span>.</span></a>
+    <nav aria-label="Footer">
+      <a href="https://app.useplop.com">Create a board</a>
+      <a href="https://app.useplop.com/submit">Post an opportunity</a>
+      <a href="/employers.html">For employers</a>
+      <a href="mailto:mike@useplop.com">mike@useplop.com</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+    <span>&copy; 2026 Plop</span>
   </footer>
 
   <script src="script.js"></script>
